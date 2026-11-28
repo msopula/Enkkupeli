@@ -2217,10 +2217,127 @@ const WORDS = [
   [
     "over there",
     "tuolla"
+  ],
+  [
+    "a farm",
+    "maatila"
+  ],
+  [
+    "how many",
+    "kuinka monta"
+  ],
+  [
+    "horrible",
+    "kamala"
+  ],
+  [
+    "lovely",
+    "ihana"
+  ],
+  [
+    "only",
+    "vain"
+  ],
+  [
+    "look",
+    "katsoa"
+  ],
+  [
+    "I have",
+    "minulla on"
+  ],
+  [
+    "a guinea pig",
+    "marsu"
+  ],
+  [
+    "a dog",
+    "koira"
+  ],
+  [
+    "a hamster",
+    "hamsteri"
+  ],
+  [
+    "a lizard",
+    "lisko"
+  ],
+  [
+    "a snake",
+    "käärme"
+  ],
+  [
+    "a horse",
+    "hevonen"
+  ],
+  [
+    "a spider",
+    "hämähäkki"
+  ],
+  [
+    "a budgie",
+    "undulaatti"
+  ],
+  [
+    "a rabbit",
+    "kani"
+  ],
+  [
+    "a goldfish",
+    "kultakala"
+  ],
+  [
+    "a tortoise",
+    "kilpikonna"
+  ],
+  [
+    "a table",
+    "pöytä"
+  ],
+  [
+    "a chair",
+    "tuoli"
+  ],
+  [
+    "a bed",
+    "sänky"
+  ],
+  [
+    "a sofa",
+    "sohva"
+  ],
+  [
+    "a cupboard",
+    "kaappi"
+  ],
+  [
+    "a shelf",
+    "hylly"
+  ],
+  [
+    "a bedroom",
+    "makuuhuone"
+  ],
+  [
+    "a living room",
+    "olohuone"
+  ],
+  [
+    "a kitchen",
+    "keittiö"
+  ],
+  [
+    "a bathroom",
+    "kylpyhuone"
+  ],
+  [
+    "a toilet",
+    "vessa"
   ]
 ];
 
-const FOCUS_WORDS = new Set(["half-sister","brother","sister","friend","stepdad","mum","dad","uncle","aunt","granddad","granny","a street","are","there","here","where","she","very","he","over there"]);
+const FOCUS_WORDS = new Set(["a farm","like","it's","how many","horrible","lovely","my","only","your","but","look","I have","a cat","a guinea pig","a dog","a hamster","a lizard","a snake","a horse","a spider","a budgie","a rabbit","a goldfish","a tortoise","a table","a chair","a bed","a sofa","a cupboard","a shelf","a garden","a bedroom","a living room","a kitchen","a bathroom","a toilet"]);
+const TYPED_EXTRA_WORDS = new Set(["half-sister","brother","sister","friend","stepdad","mum","dad","uncle","aunt","granddad","granny","a street","are","there","here","where","she","very","he","over there"]);
 
 // Draw without replacement: each remaining focus word has five tickets.
 function weightedRound(pool, count) {
@@ -2246,6 +2363,31 @@ function isNumberWord(word) { return NUMBER_WORDS.has(word[0]); }
 
 
 const ALIASES = {
+"a farm": ["farm"],
+"a cat": ["cat"],
+"a guinea pig": ["guinea pig"],
+"a dog": ["dog"],
+"a hamster": ["hamster"],
+"a lizard": ["lizard"],
+"a snake": ["snake"],
+"a horse": ["horse"],
+"a spider": ["spider"],
+"a budgie": ["budgie"],
+"a rabbit": ["rabbit"],
+"a goldfish": ["goldfish"],
+"a tortoise": ["tortoise"],
+"a table": ["table"],
+"a chair": ["chair"],
+"a bed": ["bed"],
+"a sofa": ["sofa"],
+"a cupboard": ["cupboard"],
+"a shelf": ["shelf"],
+"a garden": ["garden"],
+"a bedroom": ["bedroom"],
+"a living room": ["living room"],
+"a kitchen": ["kitchen"],
+"a bathroom": ["bathroom"],
+"a toilet": ["toilet"],
 
 "a street": ["street"],
   "I'm": [
@@ -2739,7 +2881,7 @@ const SKIP_TYPED = [
 
 function isTypable(entry) {
 
-  if (FOCUS_WORDS.has(entry[0])) return true;
+  if (FOCUS_WORDS.has(entry[0]) || TYPED_EXTRA_WORDS.has(entry[0])) return true;
 
   const word =
     plainWord(entry[0]);
