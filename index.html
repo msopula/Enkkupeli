@@ -2339,16 +2339,16 @@ const WORDS = [
 const FOCUS_WORDS = new Set(["a farm","like","it's","how many","horrible","lovely","my","only","your","but","look","I have","a cat","a guinea pig","a dog","a hamster","a lizard","a snake","a horse","a spider","a budgie","a rabbit","a goldfish","a tortoise","a table","a chair","a bed","a sofa","a cupboard","a shelf","a garden","a bedroom","a living room","a kitchen","a bathroom","a toilet"]);
 const TYPED_EXTRA_WORDS = new Set(["half-sister","brother","sister","friend","stepdad","mum","dad","uncle","aunt","granddad","granny","a street","are","there","here","where","she","very","he","over there"]);
 
-// Draw without replacement: each remaining focus word has five tickets.
+// Draw without replacement: each remaining focus word has 15 tickets.
 function weightedRound(pool, count) {
   const remaining = [...pool];
   const selected = [];
   while (selected.length < count && remaining.length) {
-    const total = remaining.reduce((sum, word) => sum + (FOCUS_WORDS.has(word[0]) ? 5 : 1), 0);
+    const total = remaining.reduce((sum, word) => sum + (FOCUS_WORDS.has(word[0]) ? 15 : 1), 0);
     let ticket = Math.random() * total;
     let index = 0;
     for (; index < remaining.length - 1; index++) {
-      ticket -= FOCUS_WORDS.has(remaining[index][0]) ? 5 : 1;
+      ticket -= FOCUS_WORDS.has(remaining[index][0]) ? 15 : 1;
       if (ticket < 0) break;
     }
     selected.push(remaining.splice(index, 1)[0]);
